@@ -45,7 +45,8 @@ endfunction
 ```
 
 ```
-// Creates an array filled with values between #start and #stop (both inclusive), where the next value is increased by #step
+// Creates an array filled with values between #start and #stop (both inclusive),
+// where the next value is increased by #step
 function range(#start,#stop=-1,#step=1)
 	if(#stop == -1)
 		#stop = #start

@@ -134,3 +134,25 @@ endfunction
 #where[] = where(#array[],greater10)
 // => [15, 20]
 ```
+
+```
+// Iterates over the &instructions[] and calls a specified function with the &array[]
+// as the first argument and whatever you set after the arrow (->) as the second argument
+// A instruction usually looks like this: `each->print`
+function chain(&array[],...&instructions[])
+	foreach(&instructions[],&instruction)
+		&out[] = split("->",%&instruction%)
+		&array[] = call(%&out[0]%,&array[],%&out[1]%)
+	next
+	
+	return(&array[])
+endfunction
+
+#array[] = range(0,5)
+chain(#array[],"select->pow","where->greater10","each->print")
+// Chat log:
+// 16
+// 25
+#chain[] = chain(#array[],"select->pow","select->pow")
+// => [0, 1, 16, 81, 256, 625]
+```

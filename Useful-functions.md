@@ -157,3 +157,70 @@ chain(#array[],"select->pow","where->greater10","each->print")
 #chain[] = chain(#array[],"select->pow","select->pow")
 // => [0, 1, 16, 81, 256, 625]
 ```
+
+```
+// Returns the first non-empty entry in the &array[]
+function first(&array[])
+	foreach(&array[],&entry)
+		if(&entry != "")
+			return(%&entry%)
+		endif
+	next
+endfunction
+
+&array[] = fill(3)
+&array[] = "First"
+&array[] = "Last"
+&first = first(&array[])
+// => "First"
+```
+
+```
+// Returns the last entry in the &array[]
+function last(&array[])
+	#size = arraysize(&array[])
+	#index = #size - 1
+	return(%&array[%#index%]%)
+endfunction
+
+&array[] = fill(3,"Not last")
+&array[] = "Last"
+&last = last(&array[])
+// => "Last"
+```
+
+```
+// Returns a new array based on &array[], without the first #amount entries
+function skip(&array[],#amount)
+	foreach(&array[],&entry,#index)
+		if(#index >= #amount)
+			&result[] = %&entry%
+		endif
+	next
+	
+	return(&result[])
+endfunction
+
+#array = range(0,5)
+#skip[] = skip(#array[],3)
+// => [3, 4, 5]
+```
+
+```
+// Returns a new array based on &array, with only the first #amount entries
+function take(&array[],#amount)
+	foreach(&array[],&entry,#index)
+		if(#index >= #amount)
+			break
+		endif
+		
+		&result[] = %&entry%
+	next
+	
+	return(&result[])
+endfunction
+
+#array = range(0,5)
+#take[] = take(#array[],3)
+// => [0, 1, 2]
+```

@@ -220,7 +220,7 @@ function take(&array[],#amount)
 	return(&result[])
 endfunction
 
-#array = range(0,5)
+#array[] = range(0,5)
 #take[] = take(#array[],3)
 // => [0, 1, 2]
 ```
